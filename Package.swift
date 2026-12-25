@@ -10,8 +10,6 @@ let package = Package(
     .target(
       name: "LLVM",
       dependencies: [.product(name: "SystemPackage", package: "swift-system"), "LLVMC"],
-      swiftSettings: [
-        .treatAllWarnings(as: .error), .strictMemorySafety(),
-        .enableUpcomingFeature("ExistentialAny"), .enableUpcomingFeature("MemberImportVisibility"),
-      ]), .systemLibrary(name: "LLVMC", pkgConfig: "llvm", providers: [.brew(["llvm"])]),
+      swiftSettings: [.treatAllWarnings(as: .error), .strictMemorySafety()]),
+    .systemLibrary(name: "LLVMC", pkgConfig: "llvm", providers: [.brew(["llvm"])]),
   ])
