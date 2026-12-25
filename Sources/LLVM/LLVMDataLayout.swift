@@ -14,6 +14,11 @@ import LLVMC
   deinit {
     unsafe LLVMDisposeTargetData(_rawDataLayout)
   }
+
+  @inlinable
+  public func pointerSize(forAddressSpace addressSpace: Int = 0) -> Int {
+    unsafe Int(LLVMPointerSizeForAS(_rawDataLayout, UInt32(addressSpace)))
+  }
 }
 
 extension LLVMDataLayout: Equatable {

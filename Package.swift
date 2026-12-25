@@ -3,8 +3,7 @@
 import PackageDescription
 
 let package = Package(
-  name: "llvm-swift",
-  platforms: [.macOS("27.0.0")],
+  name: "llvm-swift", platforms: [.macOS("27.0.0")],
   products: [.library(name: "LLVM", targets: ["LLVM"])],
   dependencies: [.package(url: "https://github.com/apple/swift-system", from: "1.0.0")],
   targets: [
@@ -14,7 +13,5 @@ let package = Package(
       swiftSettings: [
         .treatAllWarnings(as: .error), .strictMemorySafety(),
         .enableUpcomingFeature("ExistentialAny"), .enableUpcomingFeature("MemberImportVisibility"),
-      ]),
-    .systemLibrary(name: "LLVMC", pkgConfig: "llvm", providers: [.brew(["llvm"])]),
-  ]
-)
+      ]), .systemLibrary(name: "LLVMC", pkgConfig: "llvm", providers: [.brew(["llvm"])]),
+  ])

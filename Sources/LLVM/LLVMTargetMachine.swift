@@ -28,19 +28,12 @@ import SystemPackage
 
   @inlinable
   public func write(
-    _ module: LLVMModule,
-    to path: FilePath,
-    as fileType: LLVMCodeGenerationFileType
+    _ module: LLVMModule, to path: FilePath, as fileType: LLVMCodeGenerationFileType
   ) throws(LLVMError) {
     var rawMessage = unsafe nil as UnsafeMutablePointer<CChar>?
     guard
       unsafe LLVMTargetMachineEmitToFile(
-        _rawTargetMachine,
-        module._rawModule,
-        path.string,
-        fileType._rawFileType,
-        &rawMessage
-      ) == 0
+        _rawTargetMachine, module._rawModule, path.string, fileType._rawFileType, &rawMessage) == 0
     else {
       defer {
         unsafe LLVMDisposeMessage(rawMessage)
